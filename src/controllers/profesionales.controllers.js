@@ -100,19 +100,20 @@ export const getProfesionalesSoloDNIActivoOtroCliente = async (req, res) => {
     let result;
    
   
-    if (VarDni > 0) {
+   
 
+      console.log(VarDni)
       request.input('Dni', sql.Int, VarDni);
         
       result = await request.execute('sp_Buscar_Profesional_DNI_Activo_Otro_Cliente');
   
-    }
+    
  
-
-   return res.json({
-      total: result.recordsets[0][0].Total,
-      registros: result.recordsets[1]
-    });
+    console.log(result.total)
+    return res.json({
+        total: result.recordsets[0][0].Total,
+        registros: result.recordsets[1]
+      });
 
   } catch (error) {
     
@@ -120,7 +121,7 @@ export const getProfesionalesSoloDNIActivoOtroCliente = async (req, res) => {
       message: 'Error en el servidor'
     });
   }
-};
+}; 
 
 export const getProfesionalesSoloDNIActivoTablaProfesionales = async (req, res) => {
   try {
@@ -521,9 +522,11 @@ export const putProfesionalCambioHorarioMultiple = async (req, res) => {
 
     await request.execute("sp_profesional_nuevo_horario");
 
+    
+
     return res.status(201).json({ message: "Horarios cargados con éxito." });
   } catch (error) {
-    console.error("Error en putProfesionalCambioHorarioMultiple:", error);
+    
     return res.status(500).json({ message: "Error en el servidor" });
   }
 };

@@ -7,13 +7,9 @@ const SECRET = process.env.JWT_SECRET;
 
 export const verificarTokenUsuario = (req, res, next) => {
 
-  
-
   const authHeader = req.headers.authorization;
 
   if (!authHeader) {
-
-   
 
     return res.status(401).json({
       mensaje: "Token requerido"
@@ -22,21 +18,17 @@ export const verificarTokenUsuario = (req, res, next) => {
 
   const token = authHeader.split(" ")[1];
 
- 
-
+console.log(token)
   try {
 
     const decoded = jwt.verify(token, SECRET);
-
-  
 
     req.user = decoded;
 
     next();
 
-  } catch (error) {
- 
-   
+  } catch (error) { 
+
 
     return res.status(401).json({
       mensaje: "Token inválido o expirado"

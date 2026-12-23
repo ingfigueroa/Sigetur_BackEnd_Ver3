@@ -33,14 +33,10 @@ try {
     const {
       Nombre,
       sigla,
-      bandera,
-      pagina,
-      cantidadPorPagina
+      bandera
     } = req.query;
   
-    const page = parseInt(pagina) || 1;
-    const limit = parseInt(cantidadPorPagina) || 20;
-    const offset = (page - 1) * limit;
+   
     
     const pool = await getConnection();
     const request = pool.request();
@@ -50,8 +46,7 @@ try {
     
     request.input('sigla', sql.VarChar, sigla);
     request.input('activopasivo', sql.Int, bandera);
-      request.input('Offset', sql.Int, offset);
-      request.input('Limit', sql.Int, limit);
+     
 
     const result = await request.execute('sp_buscar_obras_sociales');
 
@@ -65,7 +60,7 @@ try {
     });
 
 } catch (error) {
-  console.error('Error en la ejecución del procedimiento almacenado:', error);
+ 
   return res.status(500).json({ message: 'Error en el servidor' }); // Enviar un mensaje de error al cliente
 }
 };
@@ -160,7 +155,8 @@ export const putObraSocialActivar = async (req, res) => {
 
  try {
   const {
-   
+
+    idcliente,
     idobrasocial
    
   } = req.body || {};
@@ -174,7 +170,9 @@ export const putObraSocialActivar = async (req, res) => {
 
 
    
-    request.input('id', sql.Int, idobrasocial);
+    request.input('idcliente', sql.Int, idcliente);
+    request.input('idobrasocial', sql.Int, idobrasocial);
+    
     
     
    
@@ -193,6 +191,46 @@ export const putObraSocialActivar = async (req, res) => {
       message: 'Error en el servidor'
     });
   }
+};
+
+export const getObrasSocialesxCliente = async (req, res) =>{
+
+try {
+  
+    const {
+      idcliente,
+      Nombre,
+      sigla,
+      bandera
+    } = req.query;
+  
+
+    
+    const pool = await getConnection();
+    const request = pool.request();
+
+   
+    request.input('idcliente', sql.Int, idcliente);
+    request.input('obrasocial', sql.VarChar, Nombre);
+    
+    request.input('sigla', sql.VarChar, sigla);
+    request.input('activopasivo', sql.Int, bandera);
+     
+    const result = await request.execute('sp_Buscar_Obras_Sociales_x_cliente');
+
+
+   // return res.json(result.recordset);
+   return res.json({
+      
+      
+      total: result.recordsets[0][0].Total,
+      registros: result.recordsets[1]
+    });
+
+} catch (error) {
+ 
+  return res.status(500).json({ message: 'Error en el servidor' }); // Enviar un mensaje de error al cliente
+}
 };
 
 
